@@ -1,0 +1,12 @@
+partdown 3
+part "Semifabricat (6)" {
+  material "360 brass"
+  color "#cfa64a"
+  made by saw
+
+  param length = 70 mm in 60..75 mm "Lungime"
+  sketch plan on xy { outline = circle(d: 48 mm) }
+  body = extrude(plan, length)
+  soft = chamfer(edges(body.top) + edges(body.bottom), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Acționarea mesei" {
+  material "Cast iron" (density: 4500 kg/m3)
+  color "#2f6fa8"
+  bought
+
+  param length = 105 mm in 80..115 mm "Lungime"
+  sketch body on yz(150 mm) { outline = circle(d: 76 mm, center: [90 mm, 290 mm]) - move(spin(rect(4 mm, 7 mm, center: [38 mm, 0]), count: 24), by: [90 mm, 290 mm]) }
+  motor = extrude(body, length)
+  sketch flange_plan on yz(150 mm) { outline = rect(84 mm, 84 mm, center: [90 mm, 290 mm], corner: 8 mm) }
+  flange = extrude(flange_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

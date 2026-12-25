@@ -1,0 +1,13 @@
+partdown 3
+part "Apărătoare curea" {
+  material "1018 steel"
+  color "#e8a02b"
+  made by laser then bend then coat
+
+  param depth = 38 mm in 30..45 mm "Adâncime"
+  // Closed cover over the belt from motor to spindle
+  sketch side_view on yz(-350 mm - depth) { outline = polygon([[-66 mm, -148 mm], [66 mm, -148 mm], [66 mm, 190 mm], [42 mm, 222 mm], [-42 mm, 222 mm], [-66 mm, 190 mm]], corner: 4 mm) }
+  cover = extrude(side_view, depth)
+  vents = hole(cover.left, at: grid(center: [0, 142 mm], count: [5, 5], step: [14 mm, 14 mm]), d: 7 mm, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

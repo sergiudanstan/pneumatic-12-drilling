@@ -1,0 +1,15 @@
+partdown 3
+part "Motor electric" {
+  material "Cast iron" (density: 4500 kg/m3)
+  color "#2f6fa8"
+  bought
+
+  param d = 128 mm in 110..130 mm "Diametru"
+  sketch body_plan on yz(-344 mm) { outline = circle(d: d, center: [0, 142 mm]) - move(spin(rect(4 mm, 10 mm, center: [d / 2, 0]), count: 30), by: [0, 142 mm]) }
+  body = extrude(body_plan, 140 mm)
+  sketch cap_plan on yz(-205 mm) { outline = circle(d: d + 2 mm, center: [0, 142 mm]) }
+  cap = extrude(cap_plan, 24 mm)
+  sketch box_plan on xy(190 mm) { outline = rect(82 mm, 76 mm, center: [-285 mm, 0], corner: 5 mm) }
+  terminal = extrude(box_plan, 48 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

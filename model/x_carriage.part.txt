@@ -1,0 +1,17 @@
+partdown 3
+part "Sanie" {
+  material "6061-T6"
+  color "#8d979f"
+  made by machine
+
+  param length = 170 mm in 150..200 mm "Lungime"
+  sketch section on yz {
+    top = rect(100 mm, 16 mm, center: [190 mm, 642 mm], corner: 2 mm)
+    runners = rect(18 mm, 13 mm, center: [168 mm, 628.5 mm]) + rect(18 mm, 13 mm, center: [212 mm, 628.5 mm])
+    outline = top + runners
+  }
+  saddle = extrude(section, length, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame ay = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

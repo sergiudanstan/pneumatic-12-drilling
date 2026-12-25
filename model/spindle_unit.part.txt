@@ -1,0 +1,28 @@
+partdown 3
+part "Unitate cu arbore principal (8)" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#d5d9d6"
+  bought
+
+  param width = 124 mm in 110..130 mm "Lățimea carcasei"
+  // Saddle rides on the two rails
+  sketch saddle_plan on xy(-172 mm) { outline = rect(230 mm, 168 mm, center: [-280 mm, 0], corner: 5 mm) }
+  saddle = extrude(saddle_plan, 22 mm)
+  sketch lug_plan on yz(-395 mm) { outline = rect(40 mm, 22 mm, center: [0, -161 mm]) }
+  lug = extrude(lug_plan, 20 mm)
+  sketch body_plan on yz(-350 mm) { outline = rect(width, 216 mm, center: [0, -43 mm], corner: 6 mm) }
+  housing = extrude(body_plan, 165 mm)
+  sketch face_plan on yz(-186 mm) { outline = rect(width + 14 mm, 216 mm, center: [0, -43 mm], corner: 6 mm) }
+  face_plate = extrude(face_plan, 12 mm)
+  // Bearing nose around the spindle
+  sketch nose_plan on yz(-175 mm) { outline = circle(d: 78 mm) }
+  nose = extrude(nose_plan, 14 mm)
+  sketch quill_plan on yz(-162 mm) { outline = circle(d: 58 mm) }
+  quill = extrude(quill_plan, 32 mm)
+  face_screws = hole(face_plate.right, at: [[-56 mm, 50 mm], [56 mm, 50 mm], [-56 mm, -130 mm], [56 mm, -130 mm]], d: 10 mm, depth: 6 mm)
+  // Bed for the motor feet
+  sketch pad_plan on xy(64 mm) { outline = rect(120 mm, 100 mm, center: [-265 mm, 0]) }
+  pad = extrude(pad_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

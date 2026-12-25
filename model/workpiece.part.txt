@@ -1,0 +1,13 @@
+partdown 3
+part "Piesă găurită" {
+  material "360 brass"
+  color "#cfa64a"
+  made by saw then drill
+
+  param bore = 24 mm in 8..30 mm "Gaură"
+  param length = 70 mm in 60..75 mm "Lungime"
+  sketch plan on xy { outline = circle(d: 48 mm) - circle(d: bore) }
+  body = extrude(plan, length)
+  soft = chamfer(edges(body.top) + edges(body.bottom), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

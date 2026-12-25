@@ -1,0 +1,13 @@
+partdown 3
+part "Tijă de avans" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param rod_d = 12 mm in 10..12 mm "Diametru"
+  sketch rod_plan on yz(-534 mm) { outline = circle(d: rod_d, center: [0, -162 mm]) }
+  rod = extrude(rod_plan, 139 mm)
+  sketch piston_plan on yz(-543 mm) { outline = circle(d: 31.4 mm, center: [0, -162 mm]) }
+  piston = extrude(piston_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

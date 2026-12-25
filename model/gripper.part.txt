@@ -1,0 +1,16 @@
+partdown 3
+part "Prehensor paralel (4)" {
+  material "7075-T6"
+  color "#6d7780"
+  bought
+
+  param width = 78 mm in 70..90 mm "Lățime"
+  sketch plan on xy(494 mm) { outline = rect(width, 44 mm, center: [0, -110 mm], corner: 4 mm) }
+  body = extrude(plan, 56 mm)
+  // Guide slot for the two jaws
+  sketch slot_plan on xz(150 mm) { outline = rect(width + 10 mm, 10 mm, center: [0, 497 mm]) }
+  slot_cut = cut(slot_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame open_right = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame open_left = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+}

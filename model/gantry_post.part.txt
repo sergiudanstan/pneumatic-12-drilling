@@ -1,0 +1,13 @@
+partdown 3
+part "Stâlp manipulator" {
+  material "1018 steel"
+  color "#59697a"
+  made by saw then weld then coat
+
+  param height = 560 mm in 500..600 mm "Înălțime"
+  sketch post_plan on xy { outline = rect(80 mm, 80 mm, corner: 6 mm) }
+  post = extrude(post_plan, height)
+  sketch foot_plan on xy { outline = rect(150 mm, 150 mm, corner: 10 mm) - repeat(circle(d: 13 mm), at: grid(center: [0, 0], count: [2, 2], step: [118 mm, 118 mm])) }
+  foot = extrude(foot_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Mandrină pneumatică (10)" {
+  material "4140 steel"
+  color "#7d868e"
+  bought
+
+  param d = 108 mm in 100..120 mm "Diametru"
+  sketch half on xz { profile = polygon([[0, 0], [d / 2, 0], [d / 2, 13 mm], [d / 2 - 3 mm, 15 mm], [d / 2 - 3 mm, 19 mm], [d / 2, 21 mm], [d / 2, 34 mm], [d / 2 - 4 mm, 38 mm], [27 mm, 38 mm], [27 mm, 14 mm], [0, 14 mm]]) }
+  body = revolve(half, axis: y)
+  mounting = hole(body.top, at: ring(center: [0, 0], d: 88 mm, count: 6, start: 30 deg), d: 9 mm, depth: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

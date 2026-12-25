@@ -1,0 +1,22 @@
+partdown 3
+part "Unitate de avans (9)" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#7b8791"
+  bought
+
+  param stroke = 98 mm in 60..100 mm "Cursa de lucru"
+  sketch bed_plan on xy(-200 mm) { outline = rect(510 mm, 180 mm, center: [-305 mm, 0], corner: 6 mm) }
+  bed = extrude(bed_plan, 18 mm)
+  // Two guide rails
+  sketch rail_plan on bed.top { outline = rect(350 mm, 20 mm, center: [-230 mm, 60 mm]) + rect(350 mm, 20 mm, center: [-230 mm, -60 mm]) }
+  rails = extrude(rail_plan, 10 mm)
+  slots = hole(bed.top, at: [[-65 mm, 0], [-540 mm, 70 mm], [-540 mm, -70 mm]], d: 11 mm)
+  // Feed cylinder, bored for its piston
+  sketch cyl_plan on yz(-555 mm) { outline = rect(42 mm, 42 mm, center: [0, -162 mm], corner: 5 mm) }
+  cylinder = extrude(cyl_plan, 145 mm)
+  sketch bore_plan on yz(-420 mm) { outline = circle(d: 32 mm, center: [0, -162 mm]) }
+  cavity = cut(bore_plan, depth: 125 mm)
+  rod_hole = hole(cylinder.right, at: [0, -162 mm], d: 12.6 mm, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

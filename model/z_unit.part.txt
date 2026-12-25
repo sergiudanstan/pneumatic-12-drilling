@@ -1,0 +1,19 @@
+partdown 3
+part "Unitate verticală (3)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param width = 80 mm in 70..90 mm "Lățime"
+  sketch section on xy(590 mm) { outline = rect(width, 70 mm, center: [0, -110 mm], corner: 5 mm) }
+  body = extrude(section, 230 mm)
+  sketch low on body.top { outline = rect(width, 70 mm, center: [0, -110 mm], corner: 5 mm) }
+  sketch high on xy(875 mm) { outline = rect(width - 26 mm, 48 mm, center: [0, -110 mm], corner: 5 mm) }
+  cap = loft([low, high])
+  rod_bores = hole(body.bottom, at: [[-24 mm, 110 mm], [24 mm, 110 mm]], d: 14.6 mm, depth: 190 mm)
+  middle_bore = hole(body.bottom, at: [0, 110 mm], d: 20.6 mm, depth: 190 mm)
+  sketch groove_plan on body.front { grooves = rect(6 mm, 250 mm, center: [-22 mm, 700 mm]) + rect(6 mm, 250 mm, center: [22 mm, 700 mm]) }
+  grooves = cut(groove_plan, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

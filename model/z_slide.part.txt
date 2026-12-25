@@ -1,0 +1,14 @@
+partdown 3
+part "Tije verticale și flanșă" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param rod_d = 20 mm in 16..20 mm "Diametrul tijei"
+  sketch flange_plan on xy(550 mm) { outline = rect(84 mm, 60 mm, center: [0, -110 mm], corner: 4 mm) }
+  flange = extrude(flange_plan, 16 mm)
+  sketch rod_plan on xy(565 mm) { outline = circle(d: rod_d, center: [0, -110 mm]) + circle(d: 14 mm, center: [-24 mm, -110 mm]) + circle(d: 14 mm, center: [24 mm, -110 mm]) }
+  rods = extrude(rod_plan, 185 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

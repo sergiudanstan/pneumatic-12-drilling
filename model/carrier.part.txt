@@ -1,0 +1,24 @@
+partdown 3
+part "Cub portmandrine" {
+  material "7075-T6"
+  color "#aeb6bc"
+  made by machine
+
+  param side = 160 mm in 150..160 mm "Latura cubului"
+  sketch cube_plan on xz(30 mm) { outline = rect(side, side, center: [0, 200 mm], corner: 6 mm) }
+  cube = extrude(cube_plan, 160 mm)
+  // Flange that bolts to the rotary table
+  sketch flange_plan on xz(-10 mm) { outline = circle(d: 190 mm, center: [0, 200 mm]) }
+  flange = extrude(flange_plan, 20 mm)
+  sketch hub_plan on xz(9 mm) { outline = circle(d: 150 mm, center: [0, 200 mm]) }
+  hub = extrude(hub_plan, 22 mm)
+  // Front cover over the air passages to the chucks
+  sketch cover_plan on cube.front { outline = circle(d: 90 mm, center: [0, 200 mm]) }
+  cover = extrude(cover_plan, 8 mm)
+  cover_screws = hole(cover.front, at: ring(center: [0, 200 mm], d: 74 mm, count: 6), d: 7 mm, depth: 5 mm)
+  frame seat_0 = place(origin: [0 mm, -110 mm, 280 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat_1 = place(origin: [80 mm, -110 mm, 200 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat_2 = place(origin: [0 mm, -110 mm, 120 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame seat_3 = place(origin: [-80 mm, -110 mm, 200 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame turn = place(origin: [0, 0, 200 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

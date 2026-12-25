@@ -1,0 +1,15 @@
+partdown 3
+part "Burghiu cu portsculă (11)" {
+  material "4140 steel"
+  color "#e3e6e8"
+  bought
+
+  param d = 24 mm in 8..30 mm "Diametrul burghiului"
+  sketch half on xz { profile = polygon([[0, 0], [-d * 0.29, d / 2], [-104 mm, d / 2], [-104 mm, 21 mm], [-126 mm, 21 mm], [-129.5 mm, 24 mm], [-129.5 mm, 0]]) }
+  tool = revolve(half, axis: x)
+  // Two spiral flutes, wound about the tool axis
+  flute_a = cut(along: helix(d: d * 0.98, pitch: d * 3.2, turns: 94 mm / (d * 3.2), about: place(origin: [-95 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])), d: d * 0.42)
+  flute_b = cut(along: helix(d: d * 0.98, pitch: d * 3.2, turns: 94 mm / (d * 3.2), about: place(origin: [-95 mm, 0, 0], z: [1, 0, 0], x: [0, -1, 0])), d: d * 0.42)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

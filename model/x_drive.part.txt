@@ -1,0 +1,22 @@
+partdown 3
+part "Cilindru fără tijă (2)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param length = 1400 mm in 1300..1500 mm "Lungime"
+  sketch profile on yz(-length / 2) {
+    body = rect(66 mm, 60 mm, center: [190 mm, 590 mm], corner: 4 mm)
+    slots = rect(8 mm, 8 mm, center: [157 mm, 578 mm]) + rect(8 mm, 8 mm, center: [157 mm, 602 mm]) + rect(8 mm, 8 mm, center: [223 mm, 578 mm]) + rect(8 mm, 8 mm, center: [223 mm, 602 mm])
+    outline = body - slots
+  }
+  beam = extrude(profile, length)
+  sketch cap_plan on yz(-length / 2) { outline = rect(74 mm, 68 mm, center: [190 mm, 594 mm], corner: 5 mm) }
+  cap_left = extrude(cap_plan, 40 mm)
+  sketch cap_plan_right on yz(length / 2 - 40 mm) { outline = rect(74 mm, 68 mm, center: [190 mm, 594 mm], corner: 5 mm) }
+  cap_right = extrude(cap_plan_right, 40 mm)
+  sketch rail_plan on yz(-length / 2 + 40 mm) { outline = rect(22 mm, 12 mm, center: [190 mm, 625 mm]) }
+  rail = extrude(rail_plan, length - 80 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

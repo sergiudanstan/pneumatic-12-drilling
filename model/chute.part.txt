@@ -1,0 +1,26 @@
+partdown 3
+part "Jgheab piese finite (7)" {
+  material "304 stainless"
+  color "#b9c0c5"
+  made by laser then bend then weld
+
+  param slope = 10 deg in 5..15 deg "Înclinare"
+  let run = 390 mm
+  let drop = run * tan(slope)
+  // Floor and side lips fall away from the machine
+  sketch floor_side on yz(405 mm) { outline = polygon([[10 mm, 294 mm], [10 mm + run, 294 mm - drop], [10 mm + run, 300 mm - drop], [10 mm, 300 mm]]) }
+  chute_floor = extrude(floor_side, 70 mm)
+  sketch lip_side on yz(405 mm) { outline = polygon([[10 mm, 294 mm], [10 mm + run, 294 mm - drop], [10 mm + run, 314 mm - drop], [10 mm, 314 mm]]) }
+  lip_left = extrude(lip_side, 9 mm)
+  sketch lip_side_right on yz(466 mm) { outline = polygon([[10 mm, 294 mm], [10 mm + run, 294 mm - drop], [10 mm + run, 314 mm - drop], [10 mm, 314 mm]]) }
+  lip_right = extrude(lip_side_right, 9 mm)
+  sketch end_side on yz(405 mm) { outline = polygon([[2 mm + run, 294 mm - drop], [10 mm + run, 294 mm - drop], [10 mm + run, 330 mm - drop], [2 mm + run, 330 mm - drop]]) }
+  end_stop = extrude(end_side, 70 mm)
+  sketch leg_plan on xy { outline = rect(40 mm, 40 mm, center: [440 mm, 80 mm], corner: 3 mm) }
+  leg_near = extrude(leg_plan, 281 mm)
+  sketch leg_plan_far on xy { outline = rect(40 mm, 40 mm, center: [440 mm, 310 mm], corner: 3 mm) }
+  leg_far = extrude(leg_plan_far, 240 mm)
+  sketch foot_plan on xy { outline = rect(74 mm, 74 mm, center: [440 mm, 80 mm], corner: 5 mm) + rect(74 mm, 74 mm, center: [440 mm, 310 mm], corner: 5 mm) }
+  feet = extrude(foot_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

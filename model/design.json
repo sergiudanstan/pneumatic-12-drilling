@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T18:00:00Z"
+ },
+ "title": "Unitate specială de găurit",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Găurește, indexează, schimbă piesa"
+  },
+  {
+   "title": "Build it",
+   "about": "Ce cumperi și cum montezi"
+  },
+  {
+   "title": "Estimate feed",
+   "about": "Estimate: forța și timpul de găurire"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-25T17:40:01.285Z"}
+}

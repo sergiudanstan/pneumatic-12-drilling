@@ -1,0 +1,19 @@
+partdown 3
+part "Masă rotativă pneumatică (5)" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#d5d9d6"
+  bought
+
+  param height = 350 mm in 330..380 mm "Înălțime"
+  sketch box_plan on xy { outline = rect(300 mm, 100 mm, center: [0, 90 mm], corner: 8 mm) }
+  box = extrude(box_plan, height)
+  sketch foot_plan on xy { outline = rect(360 mm, 100 mm, center: [0, 90 mm], corner: 8 mm) }
+  foot = extrude(foot_plan, 18 mm)
+  // Fixed ring that carries the main bearing
+  sketch ring_plan on xz(-41 mm) { outline = circle(d: 240 mm, center: [0, 200 mm]) }
+  ring = extrude(ring_plan, 29 mm)
+  soft = chamfer(edges(ring.end), 3 mm)
+  screws = hole(ring.end, at: ring(center: [0, 200 mm], d: 214 mm, count: 12), d: 11 mm, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [0, 0, 200 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

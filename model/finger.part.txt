@@ -1,0 +1,12 @@
+partdown 3
+part "Bac prehensor" {
+  material "4140 steel"
+  color "#dfe3e6"
+  made by machine
+
+  param grip_d = 48.2 mm in 48..50 mm "Diametrul prins"
+  // Curved pad fits the round workpiece
+  sketch pad_plan on xy(445 mm) { pad = rect(16 mm, 26 mm, center: [27 mm, -110 mm]) - circle(d: grip_d, center: [0, -110 mm]) }
+  pad = extrude(pad_plan, 57 mm)
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

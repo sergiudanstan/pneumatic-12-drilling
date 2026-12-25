@@ -1,0 +1,14 @@
+partdown 3
+part "Bacuri mandrină" {
+  material "4140 steel"
+  color "#dfe3e6"
+  made by machine then heat_treat
+
+  param grip_d = 48 mm in 47..49 mm "Diametrul strâns"
+  // Three jaws bear on the workpiece
+  sketch ring_plan on xy(38 mm) { ring = circle(d: 80 mm) - circle(d: 60 mm) }
+  dust_ring = extrude(ring_plan, 3 mm)
+  sketch plan on xy(38 mm) { jaws = spin(rect(18 mm, 20 mm, center: [32 mm, 0]) , count: 3) - circle(d: grip_d) }
+  jaws = extrude(plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

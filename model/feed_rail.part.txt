@@ -1,0 +1,18 @@
+partdown 3
+part "Jgheab semifabricate (6)" {
+  material "304 stainless"
+  color "#b9c0c5"
+  made by laser then bend then weld
+
+  param length = 400 mm in 300..450 mm "Lungime"
+  sketch section on xz(-14 mm) { outline = rect(70 mm, 20 mm, center: [320 mm, 304 mm]) - rect(50 mm, 20 mm, center: [320 mm, 310 mm]) }
+  rail = extrude(section, length, down: true)
+  // End stop at the pick-up point
+  sketch stop_plan on xz(-8 mm) { outline = rect(70 mm, 20 mm, center: [320 mm, 304 mm]) }
+  stop = extrude(stop_plan, 8 mm, down: true)
+  sketch leg_plan on xy { outline = rect(40 mm, 40 mm, center: [320 mm, 80 mm], corner: 3 mm) + rect(40 mm, 40 mm, center: [320 mm, 310 mm], corner: 3 mm) }
+  legs = extrude(leg_plan, 295 mm)
+  sketch foot_plan on xy { outline = rect(74 mm, 74 mm, center: [320 mm, 80 mm], corner: 5 mm) + rect(74 mm, 74 mm, center: [320 mm, 310 mm], corner: 5 mm) }
+  feet = extrude(foot_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

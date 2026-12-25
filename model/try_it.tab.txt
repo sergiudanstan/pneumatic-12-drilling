@@ -1,0 +1,393 @@
+{
+ "title": "Try it",
+ "about": "Schimbă piesa, găurește, indexează",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "chucks",
+   "jaws",
+   "feed_rail",
+   "chute"
+  ]
+ },
+ "joints": {
+  "index": {
+   "friction": "30 N·m",
+   "sound": "plain"
+  },
+  "feed_left": {
+   "friction": "60 N",
+   "sound": "plain"
+  },
+  "feed_right": {
+   "friction": "60 N",
+   "sound": "plain"
+  },
+  "traverse": {
+   "friction": "60 N",
+   "sound": "plain"
+  },
+  "retract": {
+   "friction": "60 N",
+   "sound": "plain"
+  },
+  "lift": {
+   "friction": "150 N",
+   "sound": "plain"
+  },
+  "grip": {
+   "friction": "5 N",
+   "sound": "plain"
+  },
+  "spin_left": {
+   "sound": "motor"
+  },
+  "spin_right": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "35 deg",
+   "20 deg"
+  ],
+  "at": [
+   "60 mm",
+   0,
+   "300 mm"
+  ],
+  "span": "1700 mm"
+ },
+ "scenes": [
+  {
+   "title": "Schimbă piesa",
+   "duration": "11 s",
+   "design": {
+    "fixed": true,
+    "loose": [
+     "part_top",
+     "blanks[0]"
+    ],
+    "standIns": {
+     "jaws[0]": [],
+     "chucks[0]": [
+      {
+       "cylinder": [
+        "108 mm",
+        "20 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "10 mm"
+       ]
+      }
+     ],
+     "fingers[0]": [],
+     "fingers[1]": []
+    }
+   },
+   "expect": [
+    "travel of blanks[0] over 0.3 m"
+   ],
+   "inputs": [
+    "blanks.length = 70 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "grip",
+     "to": "6 mm",
+     "most": "200 N",
+     "button": "Schimbă piesa",
+     "restarts": true
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "100 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.2 s",
+     "drive": "grip",
+     "to": "0.4 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "1.2 s",
+     "for": "0.6 s",
+     "carry": "part_top",
+     "to": [
+      0,
+      "-110 mm",
+      "400 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "1.2 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.5 s",
+     "carry": "part_top",
+     "to": [
+      0,
+      "40 mm",
+      "400 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.5 s",
+     "drive": "retract",
+     "to": "150 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "2.5 s",
+     "for": "1.0 s",
+     "carry": "part_top",
+     "to": [
+      "440 mm",
+      "40 mm",
+      "400 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "2.5 s",
+     "for": "1.0 s",
+     "drive": "traverse",
+     "to": "440 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "3.6 s",
+     "for": "0.5 s",
+     "carry": "part_top",
+     "to": [
+      "440 mm",
+      "42 mm",
+      "301 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "3.6 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "94 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.2 s",
+     "drive": "grip",
+     "to": "6 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.5 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.5 s",
+     "drive": "traverse",
+     "to": "320 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "100 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "6.3 s",
+     "for": "0.2 s",
+     "drive": "grip",
+     "to": "0.4 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "6.6 s",
+     "for": "0.6 s",
+     "carry": "blanks[0]",
+     "to": [
+      "320 mm",
+      "40 mm",
+      "400 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "6.6 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "7.3 s",
+     "for": "1.0 s",
+     "carry": "blanks[0]",
+     "to": [
+      0,
+      "40 mm",
+      "400 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "7.3 s",
+     "for": "1.0 s",
+     "drive": "traverse",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "8.4 s",
+     "for": "0.5 s",
+     "carry": "blanks[0]",
+     "to": [
+      0,
+      "-110 mm",
+      "400 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "8.4 s",
+     "for": "0.5 s",
+     "drive": "retract",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "9.0 s",
+     "for": "0.6 s",
+     "carry": "blanks[0]",
+     "to": [
+      0,
+      "-110 mm",
+      "300.5 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "9.0 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "100 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "9.7 s",
+     "for": "0.2 s",
+     "drive": "grip",
+     "to": "6 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "10 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    }
+   ]
+  },
+  {
+   "title": "Găurește",
+   "duration": "6 s",
+   "expect": [],
+   "inputs": [],
+   "steps": [
+    {
+     "t": 0,
+     "for": "6 s",
+     "drive": "spin_left",
+     "to": "7200 deg",
+     "most": "20 N·m",
+     "button": "Găurește",
+     "restarts": true
+    },
+    {
+     "t": 0,
+     "for": "6 s",
+     "drive": "spin_right",
+     "to": "10800 deg",
+     "most": "20 N·m"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.4 s",
+     "drive": "feed_left",
+     "to": "98 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.8 s",
+     "drive": "feed_left",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.4 s",
+     "drive": "feed_right",
+     "to": "98 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.8 s",
+     "drive": "feed_right",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.4 s",
+     "for": "1 s",
+     "drive": "index",
+     "to": "90 deg",
+     "most": "200 N·m"
+    }
+   ],
+   "design": {
+    "fixed": true
+   }
+  }
+ ]
+}
